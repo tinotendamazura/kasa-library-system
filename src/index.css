@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Add the font families and base dark mode layer */
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    /* Set the default background to a dark color for VOU S style */
+    background-color: #121212; 
+  }
+  h1, h2, h3 {
+    font-family: 'Poppins', sans-serif;
+  }
+}
