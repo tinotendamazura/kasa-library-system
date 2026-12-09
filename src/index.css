@@ -5,19 +5,46 @@
 @layer base {
   body {
     font-family: 'Inter', sans-serif;
-    background-color: #f9f7f2;
-    color: #1e1e1e;
+    background-color: #FBF7EF;
+    color: #10204A;
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 {
-    font-family: 'Lora', Georgia, serif;
+    font-family: 'Fraunces', Georgia, serif;
   }
 
-  /* Respect reduced-motion preferences */
+  :focus-visible {
+    outline: 2px solid #E8B04B;
+    outline-offset: 3px;
+  }
+
+  /* In-page targets stop below the sticky header */
+  section[id], footer[id], div[id] {
+    scroll-margin-top: 80px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer components {
+  .container-kasa {
+    @apply mx-auto w-full max-w-[1240px] px-4 sm:px-5 lg:px-8;
+  }
+  .section-pad {
+    @apply py-16 lg:py-[100px];
+  }
+  .card-lift {
+    @apply transition duration-200 ease-out hover:-translate-y-1.5 hover:shadow-lift motion-reduce:hover:translate-y-0;
   }
 }

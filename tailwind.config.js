@@ -7,29 +7,40 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans:  ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['Lora', 'Georgia', 'Cambria', 'serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'Cambria', 'serif'],
       },
       colors: {
-        kasa: {
-          cream:      '#f9f7f2',   // warm off-white background
-          charcoal:   '#1e1e1e',   // dark text
-          green:      '#2d5a3d',   // deep forest green (primary actions)
-          greenHover: '#244a32',
-          gold:       '#c89b40',   // warm ochre/gold accent
-          goldSoft:   '#f5edd8',   // very light gold tint
-          muted:      '#6b6b5e',   // warm grey muted text
-          surface:    '#ffffff',
-          border:     '#e5e0d6',   // warm border
+        navy: {
+          DEFAULT: '#10204A', // hero, footer, prayer panel, main text, dark buttons
+          700: '#1A2F66', // hero circle, form fields on navy
+          600: '#22397A', // second hero circle
         },
+        gold: {
+          DEFAULT: '#E8B04B', // buttons on dark, Sabbath strip, highlighted words
+          100: '#FCEBC4', // library panel, icon tiles
+          700: '#B07A12', // link hover, italic accents on light backgrounds
+          800: '#8A5E0B', // small uppercase labels on light backgrounds
+        },
+        cream: '#FBF7EF', // page background, light text on navy
+        sky: {
+          section: '#EAF2FB', // "Our heart" background
+          tile: '#D9E8F8', // light blue icon tile
+        },
+        mint: '#DCEFE6', // light green icon tile
+        muted: {
+          DEFAULT: '#43507A', // body text on light backgrounds
+          onNavy: '#D6DEF3', // body text on navy
+        },
+        rule: '#D9CFB8', // hairline dividers
+        card: '#E6DECC', // card borders
       },
       borderRadius: {
-        'xl':  '1rem',
-        '2xl': '1.5rem',
+        card: '24px',
+        panel: '32px',
       },
       boxShadow: {
-        soft: '0 4px 24px rgba(30,30,30,0.08)',
-        card: '0 2px 12px rgba(30,30,30,0.07)',
+        lift: '0 10px 24px rgba(16, 32, 74, 0.18)',
       },
     },
   },

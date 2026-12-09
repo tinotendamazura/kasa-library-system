@@ -12,6 +12,7 @@
   "dependencies": {
     "date-fns": "^4.1.0",
     "firebase": "^12.3.0",
+    "lucide-react": "^1.89.0",
     "react": "^19.1.1",
     "react-awesome-reveal": "^4.3.1",
     "react-dom": "^19.1.1",

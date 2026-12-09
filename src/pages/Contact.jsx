@@ -109,9 +109,9 @@ const Contact = () => {
             <div className="space-y-6">
                 <div className="p-6 bg-neutral-50 border border-neutral-200 rounded-2xl hover:shadow-xl hover:shadow-black/10 transform hover:-translate-y-1 transition duration-300">
                     <p className="font-bold text-xl text-neutral-900 uppercase tracking-tight">
-                      Church Pastor: Pastor Nageswar Rao
+                      Church Pastor: Pastor Abhishek
                     </p>
-                    <p className="text-lg text-neutral-600 mt-1">Contact: +91 89852 47075</p>
+                    <p className="text-lg text-neutral-600 mt-1">Contact: +91 91331 60908</p>
                 </div>
                 
                 <div className="p-6 bg-neutral-50 border border-neutral-200 rounded-2xl hover:shadow-xl hover:shadow-black/10 transform hover:-translate-y-1 transition duration-300">
