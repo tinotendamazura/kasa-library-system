@@ -1,287 +1,247 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Fade } from 'react-awesome-reveal';
-import ConnectSidebar from '../components/ConnectSidebar';
 
-const ImageSlider = () => {
-  const images = ['/1.jpg', '/2.jpg', '/3.jpg', '/4.jpg'];
-  const [index, setIndex] = useState(0);
+/* ── Icons ── */
+const BookIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-kasa-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+  </svg>
+);
+const PeopleIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-kasa-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" />
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </svg>
+);
+const LeafIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-kasa-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 22c1.25-1.25 2.3-2.5 2.5-4.5C5 13 10 8 22 2c-6 2-11 6-11 11 0 1.5-.5 3-1.5 4L7 22" /><path d="M22 2L11 13" />
+  </svg>
+);
+const ClockIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+  </svg>
+);
+const PinIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
+  </svg>
+);
 
-  useEffect(() => {
-    const id = setInterval(() => {
-      setIndex((prev) => (prev + 1) % images.length);
-    }, 5000); // 5s per slide
-    return () => clearInterval(id);
-  }, [images.length]);
+/* ───────────────────────────────────────────────────────
+   HERO — left-aligned, left-dark gradient
+─────────────────────────────────────────────────────── */
+const Hero = () => (
+  <section className="relative h-[88vh] min-h-[500px] max-h-[780px] overflow-hidden">
+    <img
+      src="/3.jpg"
+      alt="KASA students gathered in a campus community setting"
+      className="absolute inset-0 h-full w-full object-cover object-center"
+    />
+    <div
+      className="absolute inset-0"
+      style={{ background: 'linear-gradient(to right, rgba(20,20,20,0.85) 0%, rgba(20,20,20,0.52) 50%, rgba(20,20,20,0.08) 100%)' }}
+      aria-hidden="true"
+    />
+    {/* LEFT-aligned content — pl-4 so it hugs the left */}
+    <div className="relative z-10 h-full flex flex-col justify-center w-full px-4 sm:px-8 lg:px-14">
+      <div className="max-w-lg">
+        <p className="text-xs font-semibold tracking-[0.28em] uppercase text-kasa-gold mb-4">
+          Kakinada Adventist Students&rsquo; Association
+        </p>
+        <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-[1.1] mb-4">
+          A Campus Family<br />in Christ
+        </h1>
+        <p className="text-sm md:text-base text-white/80 leading-relaxed mb-6">
+          A student-driven community on mission to love Jesus, serve our
+          campuses, and create a spiritual home for every student.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link to="/about" className="inline-flex items-center gap-2 bg-white text-kasa-charcoal text-sm font-semibold px-5 py-2.5 rounded hover:bg-kasa-goldSoft transition-colors duration-150">
+            Learn About KASA <span aria-hidden="true">→</span>
+          </Link>
+          <Link to="/contact" className="inline-flex items-center gap-2 border border-white/70 text-white text-sm font-semibold px-5 py-2.5 rounded hover:bg-white/10 transition-colors duration-150">
+            Upcoming Events
+          </Link>
+        </div>
+      </div>
+    </div>
+  </section>
+);
 
-  return (
-    // give slider a lower z so ConnectSidebar (z-50) sits on top and negative-left can place it outside the slider
-    <div className="relative w-full max-w-5xl mx-auto mt-6 overflow-hidden shadow-md bg-neutral-100 z-10">
-      {/* 16:9 container similar to VOUS video block */}
-      <div className="relative w-full" style={{ paddingTop: '56.25%' }}>
-        {images.map((src, i) => (
+/* ───────────────────────────────────────────────────────
+   ABOUT — photo LEFT, text RIGHT, left-hugging container
+─────────────────────────────────────────────────────── */
+const AboutSection = () => (
+  <section className="bg-white py-12 md:py-16">
+    {/* left-biased: pl-4/8/14 matches Hero, pr still generous */}
+    <div className="w-full px-4 sm:px-8 lg:px-14">
+      <div className="grid md:grid-cols-[1.6fr_1fr] gap-14 md:gap-20 items-center max-w-6xl">
+        <div>
           <img
-            key={src}
-            src={src}
-            alt={`KASA highlight ${i + 1}`}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${
-              i === index ? 'opacity-100' : 'opacity-0'
-            }`}
+            src="/sdaa.jpg"
+            alt="KASA campus community"
+            className="w-full h-64 md:h-[400px] object-cover rounded-xl"
+            onError={(e) => { e.target.src = '/pcm.jpg'; }}
           />
+        </div>
+        <div className="space-y-4">
+          <p className="text-xs font-semibold tracking-[0.3em] uppercase text-kasa-muted">
+            About KASA
+          </p>
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-kasa-charcoal leading-snug">
+            Who We Are
+          </h2>
+          <p className="text-kasa-muted leading-relaxed text-sm md:text-base">
+            KASA is the Kakinada Adventist Students&rsquo; Association — a
+            community of Seventh-day Adventist students at Aditya University
+            committed to spiritual growth, fellowship, and service.
+          </p>
+          <Link to="/about" className="inline-flex items-center gap-2 bg-kasa-green text-white text-sm font-semibold px-5 py-2.5 rounded hover:bg-kasa-greenHover transition-colors duration-150">
+            Our Story <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+/* ───────────────────────────────────────────────────────
+   MINISTRIES — darker background, centered, with icons
+─────────────────────────────────────────────────────── */
+const ministries = [
+  { icon: <BookIcon />, label: 'Worship & Spiritual Growth', description: 'Bible studies, prayer sessions, and inspiring worship experiences.' },
+  { icon: <PeopleIcon />, label: 'Fellowship & Community', description: 'A supportive family where students belong, grow, and encourage one another.' },
+  { icon: <LeafIcon />, label: 'Service & Outreach', description: 'Using our time and talents to serve our campus and surrounding community.' },
+];
+
+const MinistriesSection = () => (
+  /* Noticeably darker than the cream — warm mid-grey */
+  <section className="py-12 md:py-16" style={{ backgroundColor: '#c8c0b0' }}>
+    <div className="w-full px-4 sm:px-8 lg:px-14">
+      <div className="text-center mb-10">
+        <p className="text-xs font-semibold tracking-[0.3em] uppercase text-kasa-charcoal/60 mb-2">
+          Our Focus
+        </p>
+        <h2 className="font-serif text-3xl md:text-4xl font-bold text-kasa-charcoal">
+          Ministries &amp; Activities
+        </h2>
+      </div>
+      <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        {ministries.map((m) => (
+          <div key={m.label} className="flex flex-col items-center text-center space-y-3">
+            <div className="mb-1">{m.icon}</div>
+            <h3 className="font-serif text-lg font-semibold text-kasa-charcoal">{m.label}</h3>
+            <p className="text-sm text-kasa-charcoal/70 leading-relaxed max-w-xs">{m.description}</p>
+          </div>
         ))}
       </div>
     </div>
-  );
-};
+  </section>
+);
 
-const KasaHome = () => {
-  return (
-    <div className="bg-neutral-50 text-neutral-900 font-sans">
-      {/* HERO SECTION - centered, large headline like the example (no visible panel) */}
-      <section className="relative bg-neutral-50">
-        {/* reduced vertical spacing for a more compact hero */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-          <Fade triggerOnce>
-            {/* Meta / small header row (centered) */}
-            <div className="flex items-center justify-center gap-6 text-xs uppercase text-neutral-500 tracking-widest mb-4">
-              <span>KAKINADA ADVENTIST STUDENTS' ASSOCIATION</span>
-              <span className="inline-block w-20 border-t border-neutral-300" aria-hidden="true" />
-              <span>Join us every Sabbath from 1400pm - 1700pm </span>
-            </div>
+/* ───────────────────────────────────────────────────────
+   EVENTS — 2-col: heading left, cards right; left-hugging
+─────────────────────────────────────────────────────── */
+const events = [
+  { id: 1, month: 'SAT', day: 'Weekly', title: 'Sabbath Worship', time: '2:00 PM – 5:00 PM', venue: 'KASA Meeting Venue', image: '/photo_6316325626335399663_y.jpg' },
+  { id: 2, month: 'SAT', day: 'Weekly', title: 'Prayer & Bible Study', time: '7:00 PM – 8:00 PM', venue: 'Hostel Block / Online', image: '/photo_6316325626335399665_y.jpg' },
+];
 
-            {/* Big centered headline */}
-            <div className="text-center">
-              {/* slightly smaller headline for better balance */}
-              <h2 className="font-extrabold text-4xl md:text-5xl lg:text-6xl leading-tight text-neutral-900">
-                WELCOME TO K.A.S.A CHURCH
-              </h2>
-              <p className="mt-4 max-w-3xl mx-auto text-neutral-600 text-base md:text-lg">
-                KASA Church is a student-driven community on mission to love Jesus,
-                serve our campuses, and create a spiritual home for every student.
-              </p>
-            </div>
-
-            {/* Media block below the headline (wide, centered) */}
-            <div className="mt-8 flex justify-center">
-              {/* make this parent relative so ConnectSidebar (absolute) can position itself beside the images */}
-              <div className="relative w-full max-w-5xl">
-                <ImageSlider />
-                {/* ConnectSidebar overlays the left side of the slider on md+ screens */}
-                <ConnectSidebar />
-              </div>
-            </div>
-          </Fade>
-        </div>
-      </section>
-
-
-      {/* THREE-COLUMN MISSION SECTION */}
-      <section className="bg-neutral-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-          <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
-            <p className="text-[10px] font-semibold tracking-[0.3em] text-neutral-500 uppercase">
-              OUR HEART
-            </p>
-            <h2 className="text-4xl md:text-5xl font-semibold text-neutral-900">
-              A campus family on mission together
-            </h2>
-            <p className="text-sm md:text-base text-neutral-600">
-              KASA exists to help students follow Jesus, grow in community, and
-              live out the gospel on every campus and hostel in Kakinada.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-2xl bg-white border border-neutral-200/70 shadow-sm hover:shadow-xl hover:shadow-black/20 transform hover:-translate-y-1 transition duration-200 p-6 flex flex-col gap-4">
-              <p className="text-xs font-semibold tracking-[0.22em] text-neutral-500 uppercase">
-                RESOURCES
-              </p>
-              <h3 className="text-lg font-semibold text-neutral-900">
-                Spiritual materials, always within reach
-              </h3>
-              <p className="text-sm text-neutral-600">
-                Access devotionals, books, and study guides curated for students.
-                Discover content that helps you grow in Scripture and everyday faith.
-              </p>
-              <Link
-                to="/library"
-                className="mt-auto text-sm font-semibold text-neutral-900 inline-flex items-center gap-1 hover:gap-2 transition-all"
-              >
-                Browse Library
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-
-            <div className="rounded-2xl bg-white border border-neutral-200/70 shadow-sm hover:shadow-xl hover:shadow-black/20 transform hover:-translate-y-1 transition duration-200 p-6 flex flex-col gap-4">
-              <p className="text-xs font-semibold tracking-[0.22em] text-neutral-500 uppercase">
-                MISSION
-              </p>
-              <h3 className="text-lg font-semibold text-neutral-900">
-                Public Campus Ministry in motion
-              </h3>
-              <p className="text-sm text-neutral-600">
-                Learn about KASA&apos;s call to reach students, serve campuses,
-                and represent Jesus in hostels, classrooms, and beyond.
-              </p>
-              <Link
-                to="/about"
-                className="mt-auto text-sm font-semibold text-neutral-900 inline-flex items-center gap-1 hover:gap-2 transition-all"
-              >
-                Read Our Story
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-
-            <div className="rounded-2xl bg-white border border-neutral-200/70 shadow-sm hover:shadow-xl hover:shadow-black/20 transform hover:-translate-y-1 transition duration-200 p-6 flex flex-col gap-4">
-              <p className="text-xs font-semibold tracking-[0.22em] text-neutral-500 uppercase">
-                COMMUNITY
-              </p>
-              <h3 className="text-lg font-semibold text-neutral-900">
-                Prayer, Sabbath, and serving together
-              </h3>
-              <p className="text-sm text-neutral-600">
-                Join our daily Prayer Band, Sabbath services, and volunteering.
-                Find your people and grow in a vibrant, Christ‑centered community.
-              </p>
-              <Link
-                to="/contact"
-                className="mt-auto text-sm font-semibold text-neutral-900 inline-flex items-center gap-1 hover:gap-2 transition-all"
-              >
-                Connect with Us
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-       {/* QUICK LINKS STRIP */}
-      <section className="bg-neutral-900 text-neutral-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
-            <p className="text-neutral-300">
-              Access your spiritual materials 24/7. Build your faith, one resource at a time.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/library"
-                className="px-5 py-2 rounded-full bg-white text-neutral-900 font-semibold text-xs shadow-sm hover:shadow-md hover:-translate-y-[1px] transition"
-              >
-                Open Library
-              </Link>
-              <Link
-                to="/contact"
-                className="px-5 py-2 rounded-full border border-neutral-600 text-neutral-100 font-semibold text-xs hover:bg-neutral-800 transition"
-              >
-                Connect with Us
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* VALUES / HIGHLIGHTS STRIP */}
-      <section className="bg-white border-y border-neutral-200/60">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div className="max-w-md space-y-3">
-              <p className="text-[10px] font-semibold tracking-[0.3em] text-neutral-500 uppercase">
-                WHAT MATTERS TO US
-              </p>
-              <h3 className="text-2xl md:text-3xl font-semibold text-neutral-900">
-                Simple values that shape everything
-              </h3>
-              <p className="text-sm md:text-base text-neutral-600">
-                Every gathering, resource, and conversation is built around a few
-                core convictions that define KASA&apos;s culture.
-              </p>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 w-full md:max-w-xl text-sm">
-              <div className="rounded-2xl bg-neutral-50 border border-neutral-200 p-4 hover:shadow-xl hover:shadow-black/15 transform hover:-translate-y-1 transition duration-200">
-                <p className="font-semibold text-neutral-900 mb-1">Christ‑centered</p>
-                <p className="text-xs text-neutral-600">
-                  Everything begins and ends with Christ, His Word, and His mission.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-neutral-50 border border-neutral-200 p-4 hover:shadow-xl hover:shadow-black/15 transform hover:-translate-y-1 transition duration-200">
-                <p className="font-semibold text-neutral-900 mb-1">Students first</p>
-                <p className="text-xs text-neutral-600">
-                  A safe, welcoming space designed around real student life.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-neutral-50 border border-neutral-200 p-4 hover:shadow-xl hover:shadow-black/15 transform hover:-translate-y-1 transition duration-200">
-                <p className="font-semibold text-neutral-900 mb-1">Prayer‑driven</p>
-                <p className="text-xs text-neutral-600">
-                  Daily prayer is not an event, it is our lifestyle together.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-neutral-50 border border-neutral-200 p-4 hover:shadow-xl hover:shadow-black/15 transform hover:-translate-y-1 transition duration-200">
-                <p className="font-semibold text-neutral-900 mb-1">Community</p>
-                <p className="text-xs text-neutral-600">
-                  No one walks alone. Hostels, campuses, and crews are family.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-neutral-50 border border-neutral-200 p-4 hover:shadow-xl hover:shadow-black/15 transform hover:-translate-y-1 transition duration-200">
-                <p className="font-semibold text-neutral-900 mb-1">Excellence</p>
-                <p className="text-xs text-neutral-600">
-                  We serve with integrity and creativity to honor God.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-neutral-50 border border-neutral-200 p-4 hover:shadow-xl hover:shadow-black/15 transform hover:-translate-y-1 transition duration-200">
-                <p className="font-semibold text-neutral-900 mb-1">Mission</p>
-                <p className="text-xs text-neutral-600">
-                  Every student, every hostel, every campus—reached with hope.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA FOOTER BAND */}
-      <section className="bg-neutral-900 text-neutral-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div className="space-y-3 max-w-lg">
-              <p className="text-[10px] font-semibold tracking-[0.3em] text-neutral-400 uppercase">
-                NEXT STEP
-              </p>
-              <h3 className="text-2xl md:text-3xl font-semibold text-white">
-                Ready to take a step with KASA?
-              </h3>
-              <p className="text-sm md:text-base text-neutral-300">
-                Whether you need prayer, want to join a Sabbath gathering, or
-                simply have questions, there&apos;s a place for you here.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                to="/contact"
-                className="px-7 py-3 rounded-full bg-white text-neutral-900 text-sm font-semibold shadow-sm hover:shadow-md hover:-translate-y-[1px] transition"
-              >
-                Talk to Us
-              </Link>
-              <Link
-                to="/about"
-                className="px-7 py-3 rounded-full border border-neutral-500 text-sm font-semibold text-neutral-100 hover:bg-neutral-800 transition"
-              >
-                Explore Our Mission
-              </Link>
-              <a
-                href="https://maps.app.goo.gl/7QbHyqAzohuXLgsW7"
-                target="_blank"
-                rel="noreferrer"
-                className="px-7 py-3 rounded-full bg-white text-neutral-900 text-sm font-semibold shadow-sm hover:shadow-md hover:-translate-y-[1px] transition"
-                aria-label="Get directions to KASA on Google Maps"
-              >
-                Get Directions
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+const EventCard = ({ e }) => (
+  <article className="bg-white rounded-xl overflow-hidden border border-kasa-border shadow-sm hover:shadow-card transition-shadow duration-200">
+    <div className="relative">
+      <img src={e.image} alt={e.title} className="w-full h-36 object-cover" onError={(evt) => { evt.target.src = '/1.jpg'; }} />
+      <div className="absolute top-2.5 left-2.5 bg-white rounded-lg shadow px-2 py-1 text-center min-w-[42px]">
+        <p className="text-[9px] font-bold tracking-widest uppercase text-kasa-green">{e.month}</p>
+        <p className="text-base font-bold leading-none text-kasa-charcoal">{e.day}</p>
+      </div>
     </div>
-  );
-};
+    <div className="p-3.5 space-y-1.5">
+      <h3 className="font-serif font-semibold text-kasa-charcoal text-sm">{e.title}</h3>
+      <div className="flex items-center gap-1.5 text-xs text-kasa-muted"><ClockIcon /><span>{e.time}</span></div>
+      <div className="flex items-center gap-1.5 text-xs text-kasa-muted"><PinIcon /><span>{e.venue}</span></div>
+    </div>
+  </article>
+);
+
+const EventsSection = () => (
+  <section className="bg-white py-12 md:py-16">
+    <div className="w-full px-4 sm:px-8 lg:px-14">
+      <div className="grid md:grid-cols-[1fr_1.6fr] gap-8 md:gap-10 items-start max-w-5xl">
+        <div className="space-y-4">
+          <p className="text-xs font-semibold tracking-[0.3em] uppercase text-kasa-muted">Upcoming Events</p>
+          <h2 className="font-serif text-2xl md:text-3xl font-bold text-kasa-charcoal leading-snug">
+            What&rsquo;s Happening at KASA
+          </h2>
+          <p className="text-sm text-kasa-muted leading-relaxed">
+            Join our next gatherings, ministry programmes, and campus activities.
+          </p>
+          <Link to="/contact" className="inline-flex items-center gap-2 bg-kasa-green text-white text-sm font-semibold px-5 py-2.5 rounded hover:bg-kasa-greenHover transition-colors duration-150">
+            View All Events <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {events.map((e) => <EventCard key={e.id} e={e} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+/* ── FOOTER ── */
+const Footer = () => (
+  <footer className="bg-kasa-charcoal text-white">
+    <div className="w-full px-4 sm:px-8 lg:px-14 py-12">
+      <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8 pb-8 border-b border-white/10">
+        <div className="sm:col-span-2 md:col-span-1 space-y-3">
+          <div className="flex items-center gap-3">
+            <img src="/kasa.jpg" alt="KASA Logo" className="h-10 w-auto rounded-full" />
+            <span className="font-bold tracking-[0.3em] uppercase text-sm">KASA</span>
+          </div>
+          <p className="text-sm text-white/60 leading-relaxed max-w-xs">
+            Kakinada Adventist Students&rsquo; Association — a campus ministry rooted in Christ, serving students across Kakinada.
+          </p>
+        </div>
+        <div>
+          <p className="text-xs font-semibold tracking-[0.25em] uppercase text-kasa-gold mb-3">Navigate</p>
+          <ul className="space-y-2 text-sm text-white/70">
+            {[['/', 'Home'], ['/about', 'About KASA'], ['/library', 'Library'], ['/gallery', 'Gallery'], ['/contact', 'Contact']].map(([to, label]) => (
+              <li key={to}><Link to={to} className="hover:text-white transition-colors">{label}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-xs font-semibold tracking-[0.25em] uppercase text-kasa-gold mb-3">Connect</p>
+          <ul className="space-y-2 text-sm text-white/70">
+            <li><a href="https://www.facebook.com/share/17funy15zb/?mibextid=wwXIfr" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Facebook</a></li>
+            <li><a href="https://www.instagram.com/kasa_pcm?igsh=MXQ2M3czOTM5Y2lzNw%3D%3D&utm_source=qr" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Instagram</a></li>
+            <li><a href="https://maps.app.goo.gl/7QbHyqAzohuXLgsW7" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Find us on Maps</a></li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-xs font-semibold tracking-[0.25em] uppercase text-kasa-gold mb-3">Sabbath Service</p>
+          <p className="text-sm text-white/70 leading-relaxed">Every Saturday<br />2:00 pm – 5:00 pm<br />Kakinada, Andhra Pradesh</p>
+          <Link to="/contact" className="inline-block mt-3 text-sm font-semibold text-kasa-gold hover:text-white transition-colors">Get in touch →</Link>
+        </div>
+      </div>
+      <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
+        <p>© {new Date().getFullYear()} KASA — Kakinada Adventist Students&rsquo; Association</p>
+        <img src="/aiaasa.png" alt="AIAASA" className="h-7 w-auto opacity-50" />
+      </div>
+    </div>
+  </footer>
+);
+
+const KasaHome = () => (
+  <main>
+    <Hero />
+    <AboutSection />
+    <MinistriesSection />
+    <EventsSection />
+    <Footer />
+  </main>
+);
 
 export default KasaHome;

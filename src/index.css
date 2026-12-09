@@ -2,14 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Add the font families and base dark mode layer */
 @layer base {
   body {
     font-family: 'Inter', sans-serif;
-    /* Set the default background to a dark color for VOU S style */
-    background-color: #121212; 
+    background-color: #f9f7f2;
+    color: #1e1e1e;
+    -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 {
-    font-family: 'Poppins', sans-serif;
+  h1, h2, h3, h4 {
+    font-family: 'Lora', Georgia, serif;
+  }
+
+  /* Respect reduced-motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

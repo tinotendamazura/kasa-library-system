@@ -7,26 +7,29 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Make sure you load Inter in index.html via Google Fonts or a local file
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
-        display: ['Satoshi', 'Inter', 'system-ui', 'sans-serif'], // optional extra for big headings
+        sans:  ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Lora', 'Georgia', 'Cambria', 'serif'],
       },
       colors: {
         kasa: {
-          bg: '#f5f5f7',       // soft neutral background
-          surface: '#ffffff',  // cards / sections
-          dark: '#111111',     // main dark text
-          muted: '#6b7280',    // secondary text (similar to neutral-500/600)
-          accent: '#f97316',   // warm accent (orange)
-          accentSoft: '#fef3e7',
+          cream:      '#f9f7f2',   // warm off-white background
+          charcoal:   '#1e1e1e',   // dark text
+          green:      '#2d5a3d',   // deep forest green (primary actions)
+          greenHover: '#244a32',
+          gold:       '#c89b40',   // warm ochre/gold accent
+          goldSoft:   '#f5edd8',   // very light gold tint
+          muted:      '#6b6b5e',   // warm grey muted text
+          surface:    '#ffffff',
+          border:     '#e5e0d6',   // warm border
         },
       },
       borderRadius: {
-        'xl': '1rem',
+        'xl':  '1rem',
         '2xl': '1.5rem',
       },
       boxShadow: {
-        soft: '0 18px 45px rgba(15, 23, 42, 0.12)',
+        soft: '0 4px 24px rgba(30,30,30,0.08)',
+        card: '0 2px 12px rgba(30,30,30,0.07)',
       },
     },
   },
