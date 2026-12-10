@@ -15,10 +15,12 @@ export default {
           DEFAULT: '#10204A', // hero, footer, prayer panel, main text, dark buttons
           700: '#1A2F66', // hero circle, form fields on navy
           600: '#22397A', // second hero circle
+          900: '#0B1633', // photo viewer background
         },
         gold: {
           DEFAULT: '#E8B04B', // buttons on dark, Sabbath strip, highlighted words
           100: '#FCEBC4', // library panel, icon tiles
+          300: '#F3CB7A', // gallery hero label
           700: '#B07A12', // link hover, italic accents on light backgrounds
           800: '#8A5E0B', // small uppercase labels on light backgrounds
         },
@@ -31,6 +33,7 @@ export default {
         muted: {
           DEFAULT: '#43507A', // body text on light backgrounds
           onNavy: '#D6DEF3', // body text on navy
+          soft: '#C9D3EE', // secondary text in the gallery hero and viewer
         },
         rule: '#D9CFB8', // hairline dividers
         card: '#E6DECC', // card borders

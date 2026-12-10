@@ -47,4 +47,44 @@
   .card-lift {
     @apply transition duration-200 ease-out hover:-translate-y-1.5 hover:shadow-lift motion-reduce:hover:translate-y-0;
   }
+
+  /* Gallery: each photo keeps its own shape */
+  .masonry {
+    column-count: 1;
+    column-gap: 18px;
+  }
+  .masonry > * {
+    break-inside: avoid;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 480px) {
+    .masonry { column-count: 2; }
+  }
+  @media (min-width: 768px) {
+    .masonry { column-count: 3; }
+  }
+  @media (min-width: 1100px) {
+    .masonry { column-count: 4; }
+  }
+
+  .media-tile {
+    @apply transition duration-200 ease-out hover:-translate-y-1 hover:shadow-lift motion-reduce:hover:translate-y-0;
+  }
+  .tile-overlay {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
+  .media-tile:hover .tile-overlay,
+  .media-tile:focus-within .tile-overlay {
+    opacity: 1;
+  }
+  .media-tile:hover .tile-overlay button,
+  .media-tile:focus-within .tile-overlay button {
+    pointer-events: auto;
+  }
+  /* Touch screens: tapping opens the viewer, and Download is inside it */
+  @media (hover: none) {
+    .tile-overlay { display: none; }
+  }
 }

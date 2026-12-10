@@ -26,7 +26,7 @@ function App() {
   return (
     <div className="min-h-screen bg-cream">
       <ScrollManager />
-      {pathname === '/' && <AnnouncementStrip />}
+      {(pathname === '/' || pathname === '/gallery') && <AnnouncementStrip />}
       <SiteHeader />
 
       {/* Page content */}

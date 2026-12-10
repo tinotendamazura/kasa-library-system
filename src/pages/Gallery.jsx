@@ -1,201 +1,161 @@
-import React, { useState, useEffect } from 'react';
-import { ref, listAll, getDownloadURL } from 'firebase/storage';
-import { storage } from '../firebase/config';
-import { Fade } from 'react-awesome-reveal';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import GalleryHero from '../components/gallery/GalleryHero';
+import AlbumBar from '../components/gallery/AlbumBar';
+import MediaTile from '../components/gallery/MediaTile';
+import AlbumCards from '../components/gallery/AlbumCards';
+import MediaViewer from '../components/gallery/MediaViewer';
+import DownloadStatus from '../components/gallery/DownloadStatus';
+import { useAlbums } from '../components/gallery/useGallery';
+import { useDownload } from '../components/gallery/useDownload';
+import SiteFooter from '../components/layout/SiteFooter';
+import Button from '../components/ui/Button';
+import { albumList, sortNewestFirst } from '../services/galleryService';
+import { countLabel } from '../services/galleryNames';
 
-// Define the categories for the gallery
-const GALLERY_CATEGORIES = [
-  { id: 'Social_Sundays', name: 'Social Sundays' }, 
-  { id: 'Lords_Supper', name: "Lord's Supper" }, 
-  { id: 'Games', name: 'Games' }, 
-  { id: 'Chewsday_Service', name: 'Chewsday Service' }, 
-  { id: 'Sabbath_Shots', name: 'Sabbath Shots' }, 
-  { id: 'Individual_Shots', name: 'Individual Shots' }, 
-  { id: 'GYD_Shots', name: 'GYD Shots' },
-  { id: 'Kasa_dinner', name: 'KASA Dinner' },
-  {id: 'PCM_day', name: 'PCM Day'}
-];
+const PAGE_SIZE = 24;
 
-const isImage = (url) => /\.(jpe?g|png|gif|webp|svg)$/i.test(url);
+const matchesType = (item, type) => type === 'all' || (type === 'videos') === item.isVideo;
+
+// In the "All albums" view an item is named "album~id", inside an album just "id"
+const findItem = (items, value, inAll) => items.find((item) => (inAll ? `${item.albumSlug}~${item.id}` : item.id) === value);
 
 const Gallery = () => {
-  const [activeCategory, setActiveCategory] = useState(GALLERY_CATEGORIES[0].id);
-  const [mediaItems, setMediaItems] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { loading, byAlbum, failed } = useAlbums();
+  const { status, download, clearStatus } = useDownload();
+  const sectionRef = useRef(null);
 
-  useEffect(() => {
-    const fetchMedia = async () => {
-      setLoading(true);
-      setMediaItems([]);
-      setError(null);
-      const listRef = ref(storage, `kasa_gallery/${activeCategory}`);
-      try {
-        const res = await listAll(listRef);
-        const urls = await Promise.all(
-          res.items.map(async (itemRef) => {
-            const url = await getDownloadURL(itemRef);
-            return {
-              url,
-              name: itemRef.name,
-              isImage: isImage(itemRef.name),
-            };
-          })
-        );
-        setMediaItems(urls);
-      } catch (err) {
-        console.error("Error fetching media:", err);
-        setError("Failed to load media. Check Firebase Storage rules.");
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchMedia();
-  }, [activeCategory]);
-  
-  const handleDownload = (url, name) => {
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = name;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+  const album = albumList.find((entry) => entry.slug === params.get('album'));
+  const albumSlug = album?.slug || 'all';
+  const type = ['photos', 'videos'].includes(params.get('type')) ? params.get('type') : 'all';
+  const itemParam = params.get('item');
+
+  const albumItems = useMemo(
+    () => (albumSlug === 'all' ? sortNewestFirst(Object.values(byAlbum).flat()) : byAlbum[albumSlug] || []),
+    [byAlbum, albumSlug],
+  );
+  const filtered = useMemo(() => albumItems.filter((item) => matchesType(item, type)), [albumItems, type]);
+
+  // The number shown goes back to one page whenever the filters change
+  const filterKey = `${albumSlug}|${type}`;
+  const [paging, setPaging] = useState({ key: filterKey, count: PAGE_SIZE });
+  const count = paging.key === filterKey ? paging.count : PAGE_SIZE;
+
+  const current = itemParam ? findItem(albumItems, itemParam, albumSlug === 'all') : null;
+  const viewerItems = current && !matchesType(current, type) ? albumItems : filtered;
+
+  const buildParams = (nextAlbum, nextType, nextItem) => {
+    const next = {};
+    if (nextAlbum !== 'all') next.album = nextAlbum;
+    if (nextType !== 'all') next.type = nextType;
+    if (nextItem) next.item = nextItem;
+    return next;
+  };
+  const itemValue = (item) => (albumSlug === 'all' ? `${item.albumSlug}~${item.id}` : item.id);
+
+  const selectAlbum = (slug) => setParams(buildParams(slug, type));
+
+  const selectCard = (slug) => {
+    selectAlbum(slug);
+    sectionRef.current.scrollIntoView();
   };
 
-  const currentCategoryName = GALLERY_CATEGORIES.find(c => c.id === activeCategory)?.name;
+  const openItem = (item) => setParams(buildParams(albumSlug, type, itemValue(item)), { state: { viewer: true } });
+
+  const showItem = useCallback(
+    (item) => {
+      const next = new URLSearchParams(params);
+      next.set('item', albumSlug === 'all' ? `${item.albumSlug}~${item.id}` : item.id);
+      setParams(next, { replace: true, state: location.state });
+    },
+    [params, albumSlug, setParams, location.state],
+  );
+
+  // Going back keeps the browser history tidy; a shared link has nothing to go back to
+  const closeViewer = useCallback(() => {
+    if (location.state?.viewer) {
+      navigate(-1);
+    } else {
+      const next = new URLSearchParams(params);
+      next.delete('item');
+      setParams(next, { replace: true });
+    }
+  }, [location.state, navigate, params, setParams]);
+
+  const shareUrl = current
+    ? `${window.location.origin}/gallery?${new URLSearchParams({ album: current.albumSlug, item: current.id })}`
+    : '';
+
+  const unavailable = albumSlug === 'all' ? failed.length === albumList.length : failed.includes(albumSlug);
+  const noun = type === 'all' ? 'media' : type;
 
   return (
-    <div className="bg-neutral-50 min-h-screen text-neutral-900 font-sans">
-      
-      {/* HERO / HEADER SECTION - Matching KasaHome Style */}
-      <section className="bg-neutral-50 pt-12 md:pt-16 pb-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Fade triggerOnce>
-            <div className="flex items-center justify-center gap-6 text-xs uppercase text-neutral-500 tracking-widest mb-4">
-              <span>MEMORIES</span>
-              <span className="inline-block w-20 border-t border-neutral-300" aria-hidden="true" />
-              <span>KASA MEDIA ARCHIVE</span>
-            </div>
+    <>
+      <main>
+        <GalleryHero type={type} onTypeChange={(value) => setParams(buildParams(albumSlug, value))} />
+        <AlbumBar selected={albumSlug} onSelect={selectAlbum} />
 
-            <div className="text-center mb-10">
-              <h2 className="font-extrabold text-4xl md:text-5xl lg:text-6xl leading-tight text-neutral-900 uppercase">
-                Captured Moments
-              </h2>
-              <p className="mt-4 max-w-2xl mx-auto text-neutral-600 text-base">
-                Explore the journey of our student community through our shared memories and highlights.
-              </p>
-            </div>
+        <section ref={sectionRef} aria-labelledby="album-title" className="container-kasa scroll-mt-40 py-10 lg:py-14">
+          <h2 id="album-title" className="font-serif text-[40px] font-semibold leading-tight">
+            {album ? album.name : 'Latest memories'}
+          </h2>
+          {!loading && !unavailable && <p className="mt-1 text-base text-muted">{countLabel(albumItems)}</p>}
 
-            {/* CATEGORY TABS - Styled like the Values cards/buttons */}
-            <div className="flex flex-wrap justify-center gap-3 mb-12">
-              {GALLERY_CATEGORIES.map((category) => (
-                <button
-                  key={category.id}
-                  onClick={() => setActiveCategory(category.id)}
-                  className={`px-6 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 shadow-sm ${
-                    activeCategory === category.id
-                      ? 'bg-neutral-900 text-white translate-y-[-1px] shadow-md'
-                      : 'bg-white text-neutral-600 border border-neutral-200 hover:bg-neutral-100'
-                  }`}
-                >
-                  {category.name.toUpperCase()}
-                </button>
-              ))}
-            </div>
-          </Fade>
-        </div>
-      </section>
-
-      {/* GALLERY GRID SECTION */}
-      <section className="pb-24">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="flex items-center gap-4 mb-8">
-            <h3 className="text-2xl font-semibold text-neutral-900 uppercase tracking-tight">
-              {currentCategoryName}
-            </h3>
-            <div className="flex-grow border-t border-neutral-200"></div>
-          </div>
-
-          {loading && (
-            <div className="flex justify-center py-20">
-              <div className="animate-pulse text-neutral-400 font-medium tracking-widest text-sm uppercase">Loading memories...</div>
-            </div>
+          {loading && <p role="status" className="py-20 text-center text-muted">Loading memories</p>}
+          {!loading && unavailable && (
+            <p role="alert" className="py-20 text-center text-muted">
+              These memories could not be loaded. Please check your connection and refresh the page.
+            </p>
           )}
-          
-          {error && <div className="text-center text-red-500 py-10">{error}</div>}
-
-          {!loading && mediaItems.length === 0 && (
-            <div className="text-center py-20 bg-white rounded-2xl border border-neutral-200 shadow-sm">
-              <p className="text-neutral-500 italic">No media found in this category yet.</p>
-            </div>
+          {!loading && !unavailable && albumSlug === 'all' && failed.length > 0 && (
+            <p role="alert" className="mt-3 text-muted">Some albums could not be loaded. Please refresh the page to try again.</p>
+          )}
+          {!loading && !unavailable && filtered.length === 0 && (
+            <p className="mt-8 rounded-card border border-card bg-white px-6 py-16 text-center text-muted">
+              No {noun} in {album ? 'this album' : 'the gallery'} yet.
+            </p>
+          )}
+          {!loading && itemParam && !current && (
+            <p role="status" className="mt-3 text-muted">The shared item is no longer in the gallery.</p>
           )}
 
-          {/* Grid Layout - Matching Mission Section spacing */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {mediaItems.map((item, index) => (
-              <Fade key={index} direction="up" delay={index * 50} triggerOnce>
-                <div className="group relative rounded-2xl bg-white border border-neutral-200/70 shadow-sm hover:shadow-xl hover:shadow-black/20 transform hover:-translate-y-1 transition duration-300 overflow-hidden">
-                  
-                  {/* Media Frame */}
-                  <div className="aspect-[4/3] overflow-hidden bg-neutral-100">
-                    {item.isImage ? (
-                      <img
-                        src={item.url}
-                        alt={item.name}
-                        className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-                      />
-                    ) : (
-                      <video 
-                        src={item.url} 
-                        className="w-full h-full object-cover" 
-                      />
-                    )}
-
-                    {/* Button Overlay - Matching Button Styling from KasaHome */}
-                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <button
-                        onClick={() => handleDownload(item.url, item.name)}
-                        className="px-6 py-2 bg-white text-neutral-900 font-bold text-xs uppercase tracking-widest rounded-full shadow-sm hover:bg-neutral-100 transition"
-                      >
-                        Download {item.isImage ? 'Photo' : 'Video'}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Caption Strip */}
-                  <div className="p-4 border-t border-neutral-100 flex justify-between items-center">
-                    <p className="text-[10px] font-semibold text-neutral-500 uppercase tracking-widest truncate max-w-[80%]">
-                      {item.name}
-                    </p>
-                    <span className="text-[10px] text-neutral-300">KASA</span>
-                  </div>
-                </div>
-              </Fade>
+          <div className="masonry mt-8">
+            {filtered.slice(0, count).map((item) => (
+              <MediaTile key={item.key} item={item} onOpen={openItem} onDownload={download} />
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* CTA BAND - Matching the bottom strip of KasaHome */}
-      <section className="bg-neutral-900 text-neutral-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <div>
-              <h3 className="text-xl font-semibold text-white mb-2 uppercase tracking-wide">Want to contribute?</h3>
-              <p className="text-sm text-neutral-400">Share your captured KASA moments with us to be featured in the gallery.</p>
+          {filtered.length > count && (
+            <div className="mt-8 flex justify-center">
+              <Button variant="navy" onClick={() => setPaging({ key: filterKey, count: count + PAGE_SIZE })}>
+                Load more memories
+              </Button>
             </div>
-            <button 
-              onClick={() => window.location.href = 'mailto:kasa@email.com'}
-              className="px-8 py-3 rounded-full bg-white text-neutral-900 font-bold text-xs uppercase tracking-widest shadow-sm hover:shadow-md hover:-translate-y-[1px] transition"
-            >
-              Submit Media
-            </button>
-          </div>
-        </div>
-      </section>
+          )}
+        </section>
 
-    </div>
+        {!loading && albumSlug === 'all' && <AlbumCards byAlbum={byAlbum} onSelect={selectCard} />}
+      </main>
+      <SiteFooter />
+
+      {current ? (
+        <MediaViewer
+          items={viewerItems}
+          item={current}
+          onShow={showItem}
+          onClose={closeViewer}
+          onDownload={download}
+          shareUrl={shareUrl}
+          status={status}
+          onClearStatus={clearStatus}
+        />
+      ) : (
+        <DownloadStatus status={status} onClose={clearStatus} />
+      )}
+    </>
   );
 };
 
