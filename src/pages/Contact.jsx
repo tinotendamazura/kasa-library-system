@@ -75,7 +75,7 @@ const Contact = () => {
               </div>
 
               {/* Operations Tier (Ministries, Social, Treasurers) */}
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-8 w-full">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-8 w-full max-w-3xl">
                 {leadership.bottom.map((leader, idx) => (
                   <LeaderCard key={idx} leader={leader} small={true} />
                 ))}

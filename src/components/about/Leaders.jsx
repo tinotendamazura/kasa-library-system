@@ -8,7 +8,7 @@ const photoProps = (leader) =>
     ? {
         src: `/images/leaders/${leader.thumb}-320.webp`,
         srcSet: `/images/leaders/${leader.thumb}-320.webp 320w, /images/leaders/${leader.thumb}-560.webp 560w`,
-        sizes: '(min-width: 1024px) 270px, (min-width: 640px) 30vw, 45vw',
+        sizes: '(min-width: 1280px) 220px, (min-width: 1024px) 18vw, (min-width: 640px) 30vw, 45vw',
       }
     : { src: leader.photo };
 
@@ -23,9 +23,12 @@ const Leaders = () => {
           {leadershipTerm && <p className="text-base font-semibold text-muted">{leadershipTerm}</p>}
         </div>
 
-        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
+        <ul className="mt-12 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-6">
           {leaders.map((leader) => (
-            <li key={leader.name} className="text-center">
+            <li
+              key={leader.name}
+              className="w-[calc(50%-8px)] text-center sm:w-[calc(33.333%-16px)] lg:w-[calc(20%-19.2px)]"
+            >
               <img
                 {...photoProps(leader)}
                 alt={leader.name}

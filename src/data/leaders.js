@@ -14,8 +14,9 @@ export const leadershipTerm = '';
 export const leaders = [
   { name: 'Benjie Tasiyana', role: 'KASA President', photo: '/benjie.jpeg', thumb: 'benjie', tier: 'top' },
   { name: 'Praise Shumba', role: 'KASA Vice President', photo: '/praise.jpeg', thumb: 'praise', tier: 'top' },
-  { name: 'Miriam Poruzere', role: 'Secretary', photo: '/miriam.jpeg', thumb: 'miriam', tier: 'middle' },
+  { name: 'Tadiwa', role: 'Secretary', photo: '/Tadiwa.jpeg', thumb: 'tadiwa', tier: 'middle' },
   { name: 'Tinotenda K. Mazura', role: 'Ministries Leader', photo: '/tinotenda.jpeg', thumb: 'tinotenda', tier: 'bottom' },
+  { name: 'Tino Makuvire', role: 'Media Director', photo: '/Tino Makuvire.jpeg', thumb: 'tino-makuvire', tier: 'bottom' },
   { name: 'Lindiwe Gutukunuhwa', role: 'Social Coordinator', photo: '/lindiwe.jpeg', thumb: 'lindiwe', tier: 'bottom' },
   { name: 'Peace Mafa', role: 'Social Coordinator', photo: '/peace.jpeg', thumb: 'peace', tier: 'bottom' },
   { name: 'Nyasha Mhere', role: 'Treasurer', photo: '/nyasha.jpeg', thumb: 'nyasha', tier: 'bottom' },
