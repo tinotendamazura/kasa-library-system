@@ -7,8 +7,14 @@ import Values from '../components/home/Values';
 import PrayerAndLibrary from '../components/home/PrayerAndLibrary';
 import GalleryPreview from '../components/home/GalleryPreview';
 import SiteFooter from '../components/layout/SiteFooter';
+import { usePageMeta } from '../components/library/usePageMeta';
+import { pageMeta } from '../data/seo';
 
-const KasaHome = () => (
+const meta = pageMeta('/');
+
+const KasaHome = () => {
+  usePageMeta(meta.title, meta.description);
+  return (
   <>
     <main>
       <Hero />
@@ -21,6 +27,7 @@ const KasaHome = () => (
     </main>
     <SiteFooter />
   </>
-);
+  );
+};
 
 export default KasaHome;

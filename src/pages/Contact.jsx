@@ -3,15 +3,14 @@ import ContactHero from '../components/contact/ContactHero';
 import ContactCards from '../components/contact/ContactCards';
 import VisitUs from '../components/contact/VisitUs';
 import FollowOnline from '../components/contact/FollowOnline';
-import ChurchSchema from '../components/contact/ChurchSchema';
 import SiteFooter from '../components/layout/SiteFooter';
 import { usePageMeta } from '../components/library/usePageMeta';
+import { pageMeta } from '../data/seo';
+
+const meta = pageMeta('/contact');
 
 const Contact = () => {
-  usePageMeta(
-    "Contact KASA | Kakinada Adventist Students' Association",
-    'Call or message the KASA pastor, head elder or librarian, find the church in Kakinada on the map, and follow KASA on Facebook and Instagram.',
-  );
+  usePageMeta(meta.title, meta.description);
 
   return (
     <>
@@ -22,7 +21,6 @@ const Contact = () => {
         <FollowOnline />
       </main>
       <SiteFooter ctaLabel="Plan your Sabbath visit" ctaHref="#visit" />
-      <ChurchSchema />
     </>
   );
 };

@@ -6,6 +6,7 @@ import AvailabilityBadge from '../components/library/AvailabilityBadge';
 import BorrowButton from '../components/library/BorrowButton';
 import { useBooks } from '../components/library/useBooks';
 import { usePageMeta } from '../components/library/usePageMeta';
+import { bookMeta } from '../data/seo';
 import SiteFooter from '../components/layout/SiteFooter';
 import Button from '../components/ui/Button';
 import { libraryConfig } from '../data/libraryConfig';
@@ -129,7 +130,11 @@ const BookDetails = () => {
   const book = books.find((entry) => entry.id === bookId);
   const search = location.state?.search || '';
 
-  usePageMeta(book ? `${book.title} | KASA Library` : null, book?.description);
+  const meta = book ? bookMeta(book) : null;
+  // A link to a book that is no longer in the library is kept out of search results
+  usePageMeta(meta ? meta.title : !loading && !failed ? 'Title not found | KASA Library' : null, meta?.description, {
+    noindex: !loading && !failed && !book,
+  });
 
   return (
     <>

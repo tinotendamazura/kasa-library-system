@@ -10,7 +10,9 @@ import Belonging from '../components/about/Belonging';
 import Leaders from '../components/about/Leaders';
 import SiteFooter from '../components/layout/SiteFooter';
 import { usePageMeta } from '../components/library/usePageMeta';
-import { meta } from '../data/aboutContent';
+import { pageMeta } from '../data/seo';
+
+const meta = pageMeta('/about');
 
 const AboutKasa = () => {
   usePageMeta(meta.title, meta.description);

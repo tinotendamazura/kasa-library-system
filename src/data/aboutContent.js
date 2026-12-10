@@ -1,11 +1,7 @@
 // All the wording on the About page. Edit here, not in the components.
 // The leadership team lives in ./leaders.js.
 
-export const meta = {
-  title: "About KASA | Kakinada Adventist Students' Association",
-  description:
-    'Who we are, our mission and objectives, membership, ministries, beliefs and leaders of the Kakinada Adventist Students Association (KASA).',
-};
+// The page title and search description are in ./seo.js
 
 export const hero = {
   eyebrow: 'About KASA',

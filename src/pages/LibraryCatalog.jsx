@@ -8,6 +8,7 @@ import BookCard from '../components/library/BookCard';
 import HowBorrowingWorks from '../components/library/HowBorrowingWorks';
 import { useBooks } from '../components/library/useBooks';
 import { usePageMeta } from '../components/library/usePageMeta';
+import { pageMeta } from '../data/seo';
 import SiteFooter from '../components/layout/SiteFooter';
 import Button from '../components/ui/Button';
 import Pill from '../components/ui/Pill';
@@ -20,7 +21,7 @@ const LibraryCatalog = () => {
   const { books, loading, failed } = useBooks();
   const [params, setParams] = useSearchParams();
 
-  usePageMeta('Library | KASA', 'Borrow spiritual and academic books from the KASA library through WhatsApp.');
+  usePageMeta(pageMeta('/library').title, pageMeta('/library').description);
 
   const filters = {
     q: params.get('q') || '',

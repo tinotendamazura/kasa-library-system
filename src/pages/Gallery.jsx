@@ -12,6 +12,10 @@ import SiteFooter from '../components/layout/SiteFooter';
 import Button from '../components/ui/Button';
 import { albumList, sortNewestFirst } from '../services/galleryService';
 import { countLabel } from '../services/galleryNames';
+import { usePageMeta } from '../components/library/usePageMeta';
+import { pageMeta } from '../data/seo';
+
+const meta = pageMeta('/gallery');
 
 const PAGE_SIZE = 24;
 
@@ -21,6 +25,7 @@ const matchesType = (item, type) => type === 'all' || (type === 'videos') === it
 const findItem = (items, value, inAll) => items.find((item) => (inAll ? `${item.albumSlug}~${item.id}` : item.id) === value);
 
 const Gallery = () => {
+  usePageMeta(meta.title, meta.description);
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
