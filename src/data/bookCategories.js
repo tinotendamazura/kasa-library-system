@@ -1,4 +1,4 @@
-// DRAFT categories, waiting for the KASA team's approval. Sorted from each book's title and description.
+// Book categories, approved by the KASA team. Add each new book here so it shows under the right category.
 // A "category" field saved on a book in Firebase takes priority over this list.
 // Books added later have no category until one is added here or in Firebase.
 
