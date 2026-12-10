@@ -41,7 +41,7 @@ const Hero = () => (
             sizes="(min-width: 1024px) 590px, 92vw"
             width="1280"
             height="960"
-            alt="A group of KASA students standing together outside on a sunny day in Kakinada"
+            alt="A large group of KASA students and church members gathered together in the church sanctuary"
             fetchPriority="high"
             className="relative aspect-[4/3] w-full rounded-[50%_50%_18px_18px/30%_30%_18px_18px] object-cover"
           />

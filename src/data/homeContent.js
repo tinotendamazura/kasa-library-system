@@ -43,5 +43,5 @@ export const libraryCategories = ['Devotionals', 'Bible studies', 'Books', 'Sabb
 export const galleryPreview = [
   { name: 'gallery-church-family', width: 768, label: 'Church family', alt: 'KASA students and church elders gathered inside the church sanctuary' },
   { name: 'gallery-fellowship-meal', width: 768, label: 'Fellowship meal', alt: 'KASA students sharing a meal around a long table' },
-  { name: 'gallery-pcm-day', width: 460, label: 'PCM Day', alt: 'KASA members and church family under the Public Campus Ministry Day banner' },
+  { name: 'gallery-kasa-group', width: 460, label: 'KASA family', alt: 'KASA members standing together in a row on a street' },
 ];

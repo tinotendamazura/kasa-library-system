@@ -3,10 +3,10 @@ import React, { useState, useEffect } from 'react';
 // Array of background image paths from the public folder
 const images = [
   '/1.jpg',
-  '/2.jpg',
-  '/3.jpg',
+  '/2.jpeg',
+  '/3.jpeg',
   '/4.jpg',
-  '/5.jpg',
+  '/5.jpeg',
 ];
 
 // Time (in milliseconds) for the image to display before transitioning
