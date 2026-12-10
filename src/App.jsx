@@ -27,7 +27,7 @@ function App() {
   return (
     <div className="min-h-screen bg-cream">
       <ScrollManager />
-      {['/', '/gallery', '/library'].includes(pathname) && <AnnouncementStrip />}
+      {['/', '/about', '/gallery', '/library'].includes(pathname) && <AnnouncementStrip />}
       <SiteHeader />
 
       {/* Page content */}

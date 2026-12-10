@@ -1,37 +1,24 @@
 import React from 'react';
 import { Fade } from 'react-awesome-reveal';
+import { leaders } from '../data/leaders';
 
 const Contact = () => {
-  // Leadership Data based on your diagram
-  const leadership = {
-    top: [
-      { name: "Benjie Tasiyana", position: "KASA President", image: "/benjie.jpeg" },
-      { name: "Praise Shumba", position: "KASA Vice President", image: "/praise.jpeg" }
-    ],
-    middle: [
-      { name: "Miriam Poruzere", position: "Secretary", image: "/miriam.jpeg" }
-    ],
-    bottom: [
-      { name: "Tinotenda K. Mazura", position: "Ministries Leader", image: "/tinotenda.jpeg" },
-      { name: "Lindiwe Gutukunuhwa", position: "Social Coordinator", image: "/lindiwe.jpeg" },
-      { name: "Peace Mafa", position: "Social Coordinator", image: "/peace.jpeg" },
-      { name: "Nyasha Mhere", position: "Treasurer", image: "/nyasha.jpeg" },
-      { name: "Dayana Vaddi", position: "Treasurer", image: "/dayana.jpeg" }
-    ]
-  };
+  // Leadership Data based on your diagram (names are kept in src/data/leaders.js)
+  const tier = (name) => leaders.filter((leader) => leader.tier === name);
+  const leadership = { top: tier('top'), middle: tier('middle'), bottom: tier('bottom') };
 
   const LeaderCard = ({ leader, small = false }) => (
     <div className="flex flex-col items-center">
       <div className={`overflow-hidden rounded-full border-2 border-neutral-200 shadow-sm mb-3 ${small ? 'h-24 w-24' : 'h-32 w-32'}`}>
         <img 
-          src={leader.image} 
+          src={leader.photo} 
           alt={leader.name} 
           className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
           onError={(e) => { e.target.src = "https://via.placeholder.com/150?text=KASA"; }}
         />
       </div>
       <h4 className={`font-bold text-neutral-900 tracking-tight ${small ? 'text-sm' : 'text-base'}`}>{leader.name}</h4>
-      <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-[0.15em]">{leader.position}</p>
+      <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-[0.15em]">{leader.role}</p>
     </div>
   );
 

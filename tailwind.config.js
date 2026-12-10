@@ -15,12 +15,14 @@ export default {
           DEFAULT: '#10204A', // hero, footer, prayer panel, main text, dark buttons
           700: '#1A2F66', // hero circle, form fields on navy
           600: '#22397A', // second hero circle
+          line: '#3A5090', // outlined tags on navy
           900: '#0B1633', // photo viewer background
         },
         gold: {
           DEFAULT: '#E8B04B', // buttons on dark, Sabbath strip, highlighted words
           100: '#FCEBC4', // library panel, icon tiles
           300: '#F3CB7A', // gallery hero label
+          600: '#C48A1C', // large numerals and arrows on light backgrounds
           700: '#B07A12', // link hover, italic accents on light backgrounds
           800: '#8A5E0B', // small uppercase labels on light backgrounds
         },
@@ -28,6 +30,7 @@ export default {
         sky: {
           section: '#EAF2FB', // "Our heart" background
           tile: '#D9E8F8', // light blue icon tile
+          label: '#2E5FA8', // small uppercase labels on light blue
         },
         mint: '#DCEFE6', // light green icon tile
         tint: {
