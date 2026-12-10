@@ -30,6 +30,21 @@ export default {
           tile: '#D9E8F8', // light blue icon tile
         },
         mint: '#DCEFE6', // light green icon tile
+        tint: {
+          blue: '#E3EBF7', // book cover backgrounds
+          gold: '#F6E6C4',
+          green: '#DCEFE6',
+          rose: '#F3E1DA',
+        },
+        available: {
+          DEFAULT: '#1F5A40', // Available badge text
+          dot: '#1F8A5B',
+        },
+        loan: {
+          DEFAULT: '#EEE9DF', // On loan badge background
+          text: '#5A5440',
+          dot: '#8C8570',
+        },
         muted: {
           DEFAULT: '#43507A', // body text on light backgrounds
           onNavy: '#D6DEF3', // body text on navy

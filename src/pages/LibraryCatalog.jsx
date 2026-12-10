@@ -1,77 +1,128 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { BookX } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { Link } from 'react-router-dom';
-import BookList from '../components/BookList';
-import { Fade } from 'react-awesome-reveal';
+import LibraryHero from '../components/library/LibraryHero';
+import SearchPanel from '../components/library/SearchPanel';
+import BookCard from '../components/library/BookCard';
+import HowBorrowingWorks from '../components/library/HowBorrowingWorks';
+import { useBooks } from '../components/library/useBooks';
+import { usePageMeta } from '../components/library/usePageMeta';
+import SiteFooter from '../components/layout/SiteFooter';
+import Button from '../components/ui/Button';
+import Pill from '../components/ui/Pill';
+import { filterBooks, listAuthors, listCategories } from '../services/libraryService';
+
+const PAGE_SIZE = 12;
 
 const LibraryCatalog = () => {
   const { isLibrarian } = useAuth();
-  
+  const { books, loading, failed } = useBooks();
+  const [params, setParams] = useSearchParams();
+
+  usePageMeta('Library | KASA Church', 'Borrow spiritual and academic books from the KASA Church library through WhatsApp.');
+
+  const filters = {
+    q: params.get('q') || '',
+    category: params.get('category') || '',
+    by: params.get('by') || '',
+    sort: ['title', 'available'].includes(params.get('sort')) ? params.get('sort') : 'newest',
+    available: params.get('available') === '1',
+  };
+
+  const update = (changes, options) => {
+    const next = { ...filters, ...changes };
+    const query = {};
+    if (next.q) query.q = next.q;
+    if (next.category) query.category = next.category;
+    if (next.by) query.by = next.by;
+    if (next.sort !== 'newest') query.sort = next.sort;
+    if (next.available) query.available = '1';
+    setParams(query, options);
+  };
+
+  const categories = listCategories(books);
+  const results = filterBooks(books, filters);
+  const selected = categories.find((category) => category.slug === filters.category);
+
+  // The number shown goes back to one page whenever the filters change
+  const filterKey = params.toString();
+  const [paging, setPaging] = useState({ key: filterKey, count: PAGE_SIZE });
+  const count = paging.key === filterKey ? paging.count : PAGE_SIZE;
+
+  const search = filterKey ? `?${filterKey}` : '';
+
   return (
-    <div className="bg-neutral-50 min-h-screen text-neutral-900 font-sans">
-      
-      {/* HERO / HEADER SECTION - Matching KasaHome Style */}
-      <section className="bg-neutral-50 pt-12 md:pt-16 pb-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Fade triggerOnce>
-            {/* Meta Header */}
-            <div className="flex items-center justify-center gap-6 text-xs uppercase text-neutral-500 tracking-widest mb-4">
-              <span>RESOURCES</span>
-              <span className="inline-block w-20 border-t border-neutral-300" aria-hidden="true" />
-              <span>DIGITAL ARCHIVE</span>
-            </div>
+    <>
+      <main>
+        <LibraryHero isLibrarian={isLibrarian} />
+        <SearchPanel filters={filters} authors={listAuthors(books)} onChange={update} />
 
-            <div className="text-center mb-8">
-              <h1 className="font-extrabold text-4xl md:text-5xl lg:text-6xl leading-tight text-neutral-900 uppercase">
-                KASA Online Library Catalog
-              </h1>
-              <p className="mt-4 max-w-2xl mx-auto text-neutral-600 text-base md:text-lg">
-                Explore our curated collection of spiritual and academic materials. 
-                Build your faith, one resource at a time.
+        <section aria-labelledby="results-title" className="container-kasa py-10 lg:py-14">
+          {categories.length > 0 && (
+            <div role="group" aria-label="Categories" className="flex flex-wrap gap-2">
+              <Pill active={!filters.category} onClick={() => update({ category: '' })}>All titles</Pill>
+              {categories.map((category) => (
+                <Pill
+                  key={category.slug}
+                  active={filters.category === category.slug}
+                  onClick={() => update({ category: category.slug })}
+                >
+                  {category.name}
+                </Pill>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h2 id="results-title" className="font-serif text-4xl font-semibold leading-tight">
+              {selected ? selected.name : 'All titles'}
+            </h2>
+            {!loading && !failed && (
+              <p aria-live="polite" className="text-base text-muted">
+                Showing {results.length} of {books.length} titles
               </p>
-            </div>
-
-            {/* Admin Action Row */}
-            <div className="flex justify-center mb-10">
-                {isLibrarian && (
-                    <Link
-                        to="/admin"
-                        className="px-8 py-3 rounded-full bg-neutral-900 text-white text-xs font-bold uppercase tracking-widest shadow-sm hover:shadow-xl hover:-translate-y-[1px] transition duration-300"
-                    >
-                        Go to Dashboard
-                    </Link>
-                )}
-            </div>
-          </Fade>
-        </div>
-      </section>
-
-      {/* MAIN CATALOG SECTION */}
-      <main className="pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border border-neutral-200/70 shadow-sm p-6 md:p-10">
-            <BookList />
+            )}
           </div>
-        </div>
-      </main>
-      
-      {/* CTA / FOOTER BAND - Matching KasaHome Bottom Strip */}
-      <section className="bg-neutral-900 text-neutral-100 py-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p className="text-[10px] font-semibold tracking-[0.3em] text-neutral-400 uppercase mb-4">
-                BORROWING POLICY
+
+          {loading && <p role="status" className="py-20 text-center text-muted">Loading the library</p>}
+          {!loading && failed && (
+            <p role="alert" className="py-20 text-center text-muted">
+              The library could not be loaded. Please check your connection and refresh the page.
             </p>
-            <p className="text-sm md:text-base text-neutral-300 mb-6">
-                Contact a librarian via the WhatsApp link on any book card to borrow.
-            </p>
-            <div className="border-t border-neutral-800 pt-8 mt-8">
-                <p className="text-xs text-neutral-500 tracking-wide">
-                    &copy; {new Date().getFullYear()} Kakinada Adventist Students Association Library System.
-                </p>
+          )}
+          {!loading && !failed && books.length === 0 && (
+            <p className="py-20 text-center text-muted">The library catalogue is currently empty.</p>
+          )}
+          {!loading && books.length > 0 && results.length === 0 && (
+            <div className="mt-8 flex flex-col items-center rounded-card border border-card bg-white px-6 py-16 text-center">
+              <BookX size={22} strokeWidth={1.75} aria-hidden="true" className="text-gold-800" />
+              <p className="mb-6 mt-3 font-serif text-2xl font-semibold">No titles match your search</p>
+              <Button variant="navy" onClick={() => setParams({})}>Clear filters</Button>
             </div>
-        </div>
-      </section>
-    </div>
+          )}
+
+          {!loading && (
+            <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-[22px]">
+              {results.slice(0, count).map((book) => (
+                <BookCard key={book.id} book={book} search={search} />
+              ))}
+            </ul>
+          )}
+
+          {!loading && results.length > count && (
+            <div className="mt-10 flex justify-center">
+              <Button variant="navy" onClick={() => setPaging({ key: filterKey, count: count + PAGE_SIZE })}>
+                Show more titles
+              </Button>
+            </div>
+          )}
+        </section>
+
+        <HowBorrowingWorks />
+      </main>
+      <SiteFooter />
+    </>
   );
 };
 

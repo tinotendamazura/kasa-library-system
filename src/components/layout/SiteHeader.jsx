@@ -21,7 +21,8 @@ const SiteHeader = () => {
   const toggleRef = useRef(null);
 
   const allLinks = isLibrarian ? [...links, { to: '/admin', label: 'Admin' }] : links;
-  const current = `${pathname}${hash === '#sabbath' ? hash : ''}`;
+  // A book page counts as part of the Library
+  const current = pathname.startsWith('/library/') ? '/library' : `${pathname}${hash === '#sabbath' ? hash : ''}`;
 
   // While the mobile menu is open: close on Escape and keep focus inside the header
   useEffect(() => {
