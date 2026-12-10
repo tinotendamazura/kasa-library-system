@@ -8,12 +8,12 @@
 //          ({thumb}-320.webp and {thumb}-560.webp). Leave it out to use `photo`.
 
 // The year the team is serving, for example '2026 to 2027'. Hidden while empty.
-export const leadershipTerm = '';
+export const leadershipTerm = '2026-27';
 
 export const leaders = [
   { name: 'Benjie Tasiyana', role: 'KASA President', photo: '/benjie.jpeg', thumb: 'benjie' },
   { name: 'Praise Shumba', role: 'KASA Vice President', photo: '/praise.jpeg', thumb: 'praise' },
-  { name: 'Tadiwa', role: 'Secretary', photo: '/Tadiwa.jpeg', thumb: 'tadiwa' },
+  { name: 'Tadiwa Musonza', role: 'Secretary', photo: '/Tadiwa.jpeg', thumb: 'tadiwa' },
   { name: 'Tinotenda K. Mazura', role: 'Ministries Leader', photo: '/tinotenda.jpeg', thumb: 'tinotenda' },
   { name: 'Tino Makuvire', role: 'Media Director', photo: '/Tino Makuvire.jpeg', thumb: 'tino-makuvire' },
   { name: 'Lindiwe Gutukunuhwa', role: 'Social Coordinator', photo: '/lindiwe.jpeg', thumb: 'lindiwe' },

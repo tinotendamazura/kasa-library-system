@@ -20,7 +20,7 @@ const Leaders = () => {
       <div className="container-kasa">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading eyebrow={leadersSection.eyebrow} title={leadersSection.title} />
-          {leadershipTerm && <p className="text-base font-semibold text-muted">{leadershipTerm}</p>}
+          {leadershipTerm && <p className="text-base font-semibold text-muted">Term {leadershipTerm}</p>}
         </div>
 
         <ul className="mt-12 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-6">
