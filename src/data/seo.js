@@ -5,8 +5,8 @@ import { church } from './homeContent';
 import { people, place, social } from './contacts';
 
 export const site = {
-  // The address Google should treat as the real one. Change it here if KASA gets its own domain.
-  url: 'https://peer2peer-share.web.app',
+  // The address Google should treat as the real one (KASA's own domain)
+  url: 'https://kasachurch.in',
   name: 'KASA',
   fullName: church.fullName,
   locale: 'en_IN',
