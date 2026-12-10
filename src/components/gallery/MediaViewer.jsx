@@ -146,7 +146,7 @@ const MediaViewer = ({ items, item, onShow, onClose, onDownload, shareUrl, statu
     const note = (text) => setShareNote({ key: item.key, text });
     if (navigator.share) {
       try {
-        await navigator.share({ title: `KASA Church: ${item.albumName}`, url: shareUrl });
+        await navigator.share({ title: `KASA: ${item.albumName}`, url: shareUrl });
         return;
       } catch (error) {
         if (error.name === 'AbortError') return;

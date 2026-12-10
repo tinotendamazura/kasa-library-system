@@ -13,7 +13,7 @@ const Hero = () => (
           Seventh-day Adventist student church
         </p>
         <h1 className="mt-6 font-serif text-[clamp(48px,6.4vw,88px)] font-semibold leading-none tracking-[-1.5px]">
-          Welcome to <em className="font-medium text-gold">KASA Church</em>
+          Welcome to <em className="font-medium text-gold">KASA</em>
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-[1.6] text-muted-onNavy lg:text-[19px]">
           A student-driven community on mission to love Jesus, serve our campuses, and create a

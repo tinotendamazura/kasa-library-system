@@ -1,7 +1,7 @@
 // All editable homepage facts and copy live here.
 
 export const church = {
-  name: 'KASA Church',
+  name: 'KASA',
   fullName: "Kakinada Adventist Students' Association",
   region: 'Kakinada, Andhra Pradesh',
   venue: 'Seventh-day Adventist Church, Ashok Nagar, Kakinada',

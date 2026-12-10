@@ -20,7 +20,7 @@ const LibraryCatalog = () => {
   const { books, loading, failed } = useBooks();
   const [params, setParams] = useSearchParams();
 
-  usePageMeta('Library | KASA Church', 'Borrow spiritual and academic books from the KASA Church library through WhatsApp.');
+  usePageMeta('Library | KASA', 'Borrow spiritual and academic books from the KASA library through WhatsApp.');
 
   const filters = {
     q: params.get('q') || '',
