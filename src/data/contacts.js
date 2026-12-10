@@ -42,12 +42,13 @@ const pin = { lat: 16.968049, lng: 82.221106 };
 export const place = {
   churchName: 'Kakinada Seventh-day Adventist Church',
   church: 'Kakinada Seventh-day Adventist Church, Ashok Nagar',
-  addressLines: ['Gandhi Nagar, Elwinpeta', 'Kakinada 533004', 'Andhra Pradesh, India'],
-  address: 'Gandhi Nagar, Elwinpeta, Kakinada 533004, Andhra Pradesh, India',
-  postal: { street: 'Gandhi Nagar, Elwinpeta', city: 'Kakinada', postcode: '533004', region: 'Andhra Pradesh', country: 'IN' },
+  // As listed on Google Maps; X69C+6C9 is the church's Plus Code
+  addressLines: ['X69C+6C9, Ashok Nagar', 'Kakinada, Andhra Pradesh 533004', 'India'],
+  address: 'X69C+6C9, Ashok Nagar, Kakinada, Andhra Pradesh 533004, India',
+  postal: { street: 'X69C+6C9, Ashok Nagar', city: 'Kakinada', postcode: '533004', region: 'Andhra Pradesh', country: 'IN' },
   sabbath: `Every Saturday, ${church.sabbathHours}`,
   pin,
-  mapLink: 'https://maps.app.goo.gl/7QbHyqAzohuXLgsW7',
+  mapLink: 'https://maps.app.goo.gl/HBWfHX4uJy6J2Gn66',
   mapEmbed: `https://maps.google.com/maps?q=${pin.lat},${pin.lng}&z=17&output=embed`,
   directions: `https://www.google.com/maps/dir/?api=1&destination=${pin.lat},${pin.lng}`,
 };
