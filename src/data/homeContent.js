@@ -9,13 +9,7 @@ export const church = {
   sabbathHours: '2:00 PM to 5:00 PM',
 };
 
-export const contacts = {
-  pastor: { name: 'Pastor Abhishek', phone: '+91 91331 60908', href: 'tel:+919133160908' },
-  librarian: { label: 'Librarian on WhatsApp', href: 'https://wa.me/919133983654' },
-  instagram: 'https://www.instagram.com/kasa_pcm?igsh=MXQ2M3czOTM5Y2lzNw%3D%3D&utm_source=qr',
-  facebook: 'https://www.facebook.com/share/17funy15zb/?mibextid=wwXIfr',
-  maps: 'https://maps.app.goo.gl/7QbHyqAzohuXLgsW7',
-};
+// Phone numbers, address, map and social links live in ./contacts.js
 
 export const verse = {
   text: 'Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity.',

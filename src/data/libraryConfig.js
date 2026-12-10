@@ -1,6 +1,8 @@
+import { people } from './contacts';
+
 // Borrowing details shown on the Library pages
 export const libraryConfig = {
-  whatsappNumber: '919133983654',
+  whatsappNumber: people.librarian.whatsappNumber, // set in contacts.js
   // Keep in step with LOAN_PERIOD_DAYS in components/admin/LoanManagement.jsx
   loanPeriodDays: 20,
   // Add the pickup place here once decided, for example 'the church foyer'. Left empty, it is not mentioned.

@@ -1,18 +1,20 @@
 import React from 'react';
-import { Camera, MapPin, MessageCircle, Phone, ThumbsUp } from 'lucide-react';
+import { MapPin, MessageCircle, Phone } from 'lucide-react';
 import Button from '../ui/Button';
-import { church, contacts } from '../../data/homeContent';
+import { FacebookIcon, InstagramIcon } from '../ui/SocialIcons';
+import { church } from '../../data/homeContent';
+import { people, place, social } from '../../data/contacts';
 
-// Lucide has no brand logos, so social links pair a generic icon with the network name
 const links = [
-  { icon: Phone, label: `${contacts.pastor.name}: ${contacts.pastor.phone}`, href: contacts.pastor.href },
-  { icon: MessageCircle, label: contacts.librarian.label, href: contacts.librarian.href, external: true },
-  { icon: Camera, label: 'Instagram', href: contacts.instagram, external: true },
-  { icon: ThumbsUp, label: 'Facebook', href: contacts.facebook, external: true },
-  { icon: MapPin, label: 'Find us on Maps', href: contacts.maps, external: true },
+  { icon: Phone, label: `${people.pastor.name}: ${people.pastor.phone}`, href: people.pastor.call },
+  { icon: MessageCircle, label: 'Librarian on WhatsApp', href: people.librarian.whatsapp, external: true },
+  { icon: FacebookIcon, label: `Facebook: ${social.facebook.handle}`, href: social.facebook.url, external: true },
+  { icon: InstagramIcon, label: `Instagram: ${social.instagram.handle}`, href: social.instagram.url, external: true },
+  { icon: MapPin, label: 'Find us on Maps', href: place.mapLink, external: true },
 ];
 
-const SiteFooter = () => (
+// The closing section on every page. The Contact page points its button at the map instead.
+const SiteFooter = ({ ctaLabel = 'Connect with us', ctaTo = '/contact', ctaHref }) => (
   <footer id="contact" className="bg-navy text-cream">
     <div className="container-kasa section-pad">
       <div className="max-w-3xl">
@@ -22,7 +24,7 @@ const SiteFooter = () => (
         <p className="mb-8 mt-6 text-base leading-[1.6] text-muted-onNavy lg:text-lg">
           Whether you&rsquo;re new to Kakinada or new to faith, there&rsquo;s a seat for you this Sabbath.
         </p>
-        <Button to="/contact">Connect with us</Button>
+        {ctaHref ? <Button href={ctaHref}>{ctaLabel}</Button> : <Button to={ctaTo}>{ctaLabel}</Button>}
       </div>
 
       <div className="mt-14 border-t border-navy-600 pt-8">
@@ -36,7 +38,7 @@ const SiteFooter = () => (
               <li key={link.label}>
                 <a
                   href={link.href}
-                  {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium transition-colors duration-150 hover:text-gold"
                 >
                   <Icon size={18} strokeWidth={1.75} aria-hidden="true" />

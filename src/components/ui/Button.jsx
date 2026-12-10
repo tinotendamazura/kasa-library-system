@@ -8,6 +8,7 @@ const variants = {
   gold: 'bg-gold text-navy',
   cream: 'bg-cream text-navy',
   navy: 'bg-navy text-cream',
+  outline: 'border border-navy bg-white text-navy',
 };
 
 // Renders a router link, an external link or a button depending on the props

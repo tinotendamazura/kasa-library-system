@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Button from '../ui/Button';
-import { contacts } from '../../data/homeContent';
+import { people } from '../../data/contacts';
 
 const field =
   'mt-2 w-full rounded-2xl border border-muted-onNavy/50 bg-navy-700 px-4 py-3 text-base text-cream';
@@ -57,9 +57,9 @@ const PrayerForm = () => {
         {status === 'unavailable' && (
           <p className="text-gold">
             Your request has not been sent, because online sending is not set up yet. Please call{' '}
-            {contacts.pastor.name} on{' '}
-            <a href={contacts.pastor.href} className="whitespace-nowrap font-semibold underline">
-              {contacts.pastor.phone}
+            {people.pastor.name} on{' '}
+            <a href={people.pastor.call} className="whitespace-nowrap font-semibold underline">
+              {people.pastor.phone}
             </a>
             .
           </p>
