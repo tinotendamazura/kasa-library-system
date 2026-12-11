@@ -2,6 +2,7 @@ import { db } from '../firebase/config';
 import { bookCategories, categoryOrder } from '../data/bookCategories';
 import coverManifest from '../data/bookCovers.json';
 import { slugify } from './galleryNames';
+import { cleanTitle } from './bookText';
 
 const TINTS = ['bg-tint-blue', 'bg-tint-gold', 'bg-tint-green', 'bg-tint-rose'];
 
@@ -36,7 +37,7 @@ export const toBook = (id, data) => {
 
   return {
     id,
-    title: text(data.title),
+    title: cleanTitle(text(data.title)),
     author: text(data.author),
     description: text(data.description),
     category: text(data.category) || bookCategories[id] || '',

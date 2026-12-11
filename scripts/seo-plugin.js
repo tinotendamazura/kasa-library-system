@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { bookMeta, churchData, hiddenPaths, pages, site, websiteData } from '../src/data/seo.js';
 import coverManifest from '../src/data/bookCovers.json';
+import { cleanTitle } from '../src/services/bookText.js';
 
 const escape = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -69,7 +70,7 @@ const fetchBooks = async (env) => {
     return documents
       .map((doc) => ({
         id: doc.name.split('/').pop(),
-        title: text(doc.fields?.title),
+        title: cleanTitle(text(doc.fields?.title)),
         author: text(doc.fields?.author),
         description: text(doc.fields?.description),
         imageUrl: text(doc.fields?.imageUrl),
