@@ -51,7 +51,7 @@ export const usePageMeta = (title, description, { noindex = false } = {}) => {
       ...(text ? [setTag('description', text), setTag('ogDescription', text), setTag('twitterDescription', text)] : []),
       noindex ? setTag('canonical', null) : setTag('canonical', url),
       setTag('ogUrl', url),
-      setTag('robots', noindex ? 'noindex' : null),
+      setTag('robots', noindex ? 'noindex' : 'max-image-preview:large'),
     ];
 
     return () => {

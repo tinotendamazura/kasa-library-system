@@ -3,6 +3,7 @@
 // and the small HTML file made for each page so previews show the right title).
 import { church } from './homeContent';
 import { people, place, social } from './contacts';
+import { leaders } from './leaders';
 
 export const site = {
   // The address Google should treat as the real one (KASA's own domain)
@@ -18,18 +19,31 @@ export const site = {
 };
 
 // Pages listed in the sitemap. `path` must match the route in App.jsx.
+// `images` are listed in the sitemap so Google can show them in search and Google Images
+// (the Gallery's photos and each book's cover are added automatically at build time).
 export const pages = [
   {
     path: '/',
     title: "KASA | Kakinada Adventist Students' Association",
     description:
       "KASA is a Seventh-day Adventist student church in Kakinada, Andhra Pradesh. Join us every Sabbath from 2:00 PM at the Seventh-day Adventist Church, Ashok Nagar.",
+    images: [
+      '/images/og-kasa.jpg',
+      '/images/hero-group-1280.webp',
+      '/images/gallery-church-family-768.webp',
+      '/images/gallery-fellowship-meal-768.webp',
+      '/images/gallery-kasa-group-460.webp',
+    ],
   },
   {
     path: '/about',
     title: "About KASA | Kakinada Adventist Students' Association",
     description:
       'Who we are, our mission and objectives, membership, ministries, beliefs and leaders of the Kakinada Adventist Students Association (KASA).',
+    images: [
+      '/images/church-800.webp',
+      ...leaders.map((leader) => (leader.thumb ? `/images/leaders/${leader.thumb}-560.webp` : leader.photo)),
+    ],
   },
   {
     path: '/library',

@@ -12,11 +12,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { bookMeta, churchData, hiddenPaths, pages, site, websiteData } from '../src/data/seo.js';
 import coverManifest from '../src/data/bookCovers.json';
+import galleryManifest from '../src/data/galleryManifest.json';
 import { cleanTitle } from '../src/services/bookText.js';
 
 const escape = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const absolute = (route) => `${site.url}${route === '/' ? '/' : route}`;
+const imageUrl = (src) => (src.startsWith('http') ? src : `${site.url}${encodeURI(src)}`);
+const imageTags = (images = []) =>
+  [...new Set(images)].map((src) => `<image:image><image:loc>${escape(imageUrl(src))}</image:loc></image:image>`).join('');
+
+// Every gallery photo (videos left out), using the 800 copy the Gallery shows
+const galleryImages = () =>
+  (Array.isArray(galleryManifest) ? galleryManifest : Object.values(galleryManifest).flat())
+    .filter((item) => item?.thumb && !/-mp4$/.test(item.thumb))
+    .map((item) => `/gallery-thumbs/${item.thumb}-800.webp`);
 const START = '<!--seo:start-->';
 const END = '<!--seo:end-->';
 
@@ -50,6 +60,8 @@ const pageTags = ({ title, description, route, image = site.image, imageAlt = si
 const siteTags = () =>
   [
     '<meta name="theme-color" content="#10204A" />',
+    // Lets Google show large picture previews of the site in search results
+    '<meta name="robots" content="max-image-preview:large" />',
     '<link rel="apple-touch-icon" href="/kasa.jpg" />',
     ...(site.googleSiteVerification
       ? [`<meta name="google-site-verification" content="${escape(site.googleSiteVerification)}" />`]
@@ -85,7 +97,8 @@ const fetchBooks = async (env) => {
 
 const bookImage = (book) => {
   const small = coverManifest[book.id];
-  if (small && small.source === book.imageUrl) return `/book-covers/${book.id}-${small.widths.at(-1)}.webp`;
+  // Files are named by the size asked for (320, 720), not the size that came out
+  if (small && small.source === book.imageUrl) return `/book-covers/${book.id}-720.webp`;
   return book.imageUrl || site.image;
 };
 
@@ -126,12 +139,15 @@ export default function seoPlugin(env) {
       }
 
       const urls = [
-        ...pages.map((page) => `  <url><loc>${absolute(page.path)}</loc></url>`),
-        ...books.map((book) => `  <url><loc>${absolute(`/library/${book.id}`)}</loc>${book.updated ? `<lastmod>${book.updated}</lastmod>` : ''}</url>`),
+        ...pages.map((page) => {
+          const images = page.path === '/gallery' ? [...(page.images || []), ...galleryImages()] : page.images;
+          return `  <url><loc>${absolute(page.path)}</loc>${imageTags(images)}</url>`;
+        }),
+        ...books.map((book) => `  <url><loc>${absolute(`/library/${book.id}`)}</loc>${book.updated ? `<lastmod>${book.updated}</lastmod>` : ''}${imageTags([bookImage(book)])}</url>`),
       ];
       write(
         path.join(outDir, 'sitemap.xml'),
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`,
       );
       write(
         path.join(outDir, 'robots.txt'),
